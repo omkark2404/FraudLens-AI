@@ -1,5 +1,7 @@
 # FraudLens-AI
 
+> Portfolio prototype: heuristic document checks that support human review — flags are signals to inspect, not proof of fraud.
+
 FraudLens-AI is a web application that processes uploaded identity and insurance documents to extract structured data, validate their contents, and flag potential anomalies. It uses PaddleOCR for text extraction and applies a rule-based engine to compute validation scores and detect signs of tampering or poor document quality.
 
 ## Overview
@@ -113,4 +115,4 @@ We provide scripts to generate synthetic driver's licenses and insurance cards, 
 
 ## License
 
-This project is licensed under the MIT License.
+MIT — see [LICENSE](LICENSE).
