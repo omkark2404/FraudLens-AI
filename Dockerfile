@@ -33,10 +33,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN groupadd -r appuser && useradd -r -g appuser -d /app appuser
 
 # Copy installed Python packages from builder
-COPY --from=builder /root/.local /home/appuser/.local
+COPY --from=builder --chown=appuser:appuser /root/.local /home/appuser/.local
 
-# Ensure the local bin is in PATH
+# appuser's HOME is /app, so the copied user-site packages are not found
+# automatically; point PYTHONPATH (and PATH for console scripts) at them.
 ENV PATH="/home/appuser/.local/bin:${PATH}"
+ENV PYTHONPATH="/home/appuser/.local/lib/python3.11/site-packages"
 
 # Copy the application code
 COPY --chown=appuser:appuser . .
@@ -55,4 +57,5 @@ USER appuser
 
 EXPOSE 5000
 
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "app:app"]
+# Render (and most PaaS hosts) inject $PORT; bind to it, defaulting to 5000 locally.
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 1 --threads 4 app:app"]
