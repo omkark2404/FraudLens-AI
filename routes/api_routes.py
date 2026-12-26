@@ -146,6 +146,7 @@ def api_jobs():
     Supports ?limit=N (max 50, default 20).
     """
     import sqlite3
+
     from core.config import config as cfg
 
     limit = request.args.get("limit", 20, type=int)
