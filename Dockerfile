@@ -58,4 +58,6 @@ USER appuser
 EXPOSE 5000
 
 # Render (and most PaaS hosts) inject $PORT; bind to it, defaulting to 5000 locally.
-CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 1 --threads 4 app:app"]
+# --timeout 120: free-tier CPU is slow and first OCR load is heavy; the
+# default 30s worker timeout can kill the worker during boot/first request.
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:${PORT:-5000} --workers 1 --threads 4 --timeout 120 --graceful-timeout 30 app:app"]
