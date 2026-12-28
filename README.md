@@ -2,6 +2,8 @@
 
 > Portfolio prototype: heuristic document checks that support human review — flags are signals to inspect, not proof of fraud.
 
+[![CI](https://github.com/omkark2404/FraudLens-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/omkark2404/FraudLens-AI/actions/workflows/ci.yml) · **Live demo:** [fraudlens-ai-6wu4.onrender.com](https://fraudlens-ai-6wu4.onrender.com/) *(free tier — first load may take ~60 seconds to wake up)*
+
 FraudLens-AI is a web application that processes uploaded identity and insurance documents to extract structured data, validate their contents, and flag potential anomalies. It uses PaddleOCR for text extraction and applies a rule-based engine to compute validation scores and detect signs of tampering or poor document quality.
 
 ## Overview
