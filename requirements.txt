@@ -6,7 +6,7 @@ flask-cors==4.0.0
 paddlepaddle==2.6.2
 paddleocr==2.7.3
 opencv-python-headless==4.9.0.80
-Pillow==10.2.0
+Pillow==10.4.0
 pypdfium2==4.27.0
 numpy==1.26.4
 python-dateutil==2.8.2
